@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: operational-metrics-service
+  namespace: framework
+spec:
+  ports:
+  - port: 8418
+  selector:
+    app: operational-metrics-service

@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: operational-metrics-service
+  namespace: framework
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: operational-metrics-service
+  template:
+    metadata:
+      labels:
+        app: operational-metrics-service
+    spec:
+      containers:
+      - name: operational-metrics-service
+        image: gograbjob/operational-metrics-service:10.0.0.1
+        ports:
+        - containerPort: 8418
